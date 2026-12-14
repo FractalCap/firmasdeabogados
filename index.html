@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firmas de abogados en Cartagena | Seguimiento por WhatsApp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ECEEF4;--surface:#F9FAFC;--ink:#161B2C;--muted:#575E72;--line:#C7CCDA;
+  --accent:#32469A;--accent-ink:#FFFFFF;--warm:#B5832A;
+  --s0:#D2D6E2;--s1:#C0C8E7;--s2:#8F9CD3;--s3:#5C6EBA;--s4:#32469A;
+  --display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* Encabezado */
+.top{padding-top:44px;padding-bottom:28px}
+.top h1{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,6.5vw,4.4rem);line-height:.98;letter-spacing:-.025em;margin:0 0 14px;max-width:14ch}
+.top .sub{margin:0 0 28px;max-width:60ch;color:var(--muted);font-size:1.05rem}
+
+.meter{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);gap:2px}
+.meter span{display:block;height:100%;transition:flex-grow .35s ease}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:12px 0 0;padding:0;font-size:.92rem}
+.legend li{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.legend b{color:var(--ink);font-variant-numeric:tabular-nums}
+.sw{width:12px;height:12px;border-radius:3px;flex:none}
+.s0{background:var(--s0)} .s1{background:var(--s1)} .s2{background:var(--s2)} .s3{background:var(--s3)} .s4{background:var(--s4)}
+
+/* Barra de filtros */
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.search{flex:1 1 240px;min-width:0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:.92rem}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.zone{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.shown{font-size:.88rem;color:var(--muted);margin-left:auto}
+
+/* Grupos y filas */
+main{padding:26px 0 40px}
+.group{margin:0 0 30px}
+.group h2{font-family:var(--display);font-weight:600;font-size:1.35rem;letter-spacing:-.01em;margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
+.group h2 small{font-family:var(--body);font-size:.9rem;font-weight:400;color:var(--muted)}
+.rows{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1.35fr) auto minmax(300px,1.15fr);gap:6px 24px;align-items:start;padding:16px 20px 16px 22px;border-top:1px solid var(--line);position:relative}
+.row:first-child{border-top:0}
+.row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--s0)}
+.row[data-stage="1"]::before{background:var(--s1)}
+.row[data-stage="2"]::before{background:var(--s2)}
+.row[data-stage="3"]::before{background:var(--s3)}
+.row[data-stage="4"]::before{background:var(--s4)}
+
+.name{font-family:var(--display);font-weight:600;font-size:1.08rem;line-height:1.25;margin:0}
+.meta{margin:2px 0 0;font-size:.9rem;color:var(--muted)}
+.addr{margin:2px 0 0;font-size:.85rem;color:var(--muted)}
+.addr a{color:var(--accent);text-underline-offset:2px}
+
+.reach{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.num{font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.01em;white-space:nowrap}
+.wa{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;font-size:.92rem;padding:8px 14px;border-radius:8px;white-space:nowrap}
+.wa svg{width:16px;height:16px;flex:none}
+.wa:hover{filter:brightness(1.08)}
+
+/* Secuencia: enviado + 3 seguimientos */
+.rail{display:flex;margin:0;padding:0;border:0;min-width:0}
+.rail legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.step{position:relative;flex:1 1 0;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.step + .step::before{content:"";position:absolute;top:15px;right:50%;width:100%;height:2px;background:var(--line);z-index:0}
+.step.done + .step.done::before{background:var(--accent)}
+.step input{position:absolute;top:0;left:50%;transform:translateX(-50%);width:32px;height:32px;margin:0;opacity:0;cursor:pointer;z-index:2}
+.step input:disabled{cursor:not-allowed}
+.dot{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:var(--surface);transition:background-color .2s ease,border-color .2s ease}
+.step input:focus-visible + .dot{outline:3px solid var(--accent);outline-offset:3px}
+.step.next .dot{border-color:var(--accent)}
+.step.next input:hover + .dot{background:var(--s1)}
+.step input:checked + .dot{background:var(--accent);border-color:var(--accent)}
+.step input:checked + .dot::after{content:"";position:absolute;left:10px;top:5px;width:8px;height:14px;border:solid var(--accent-ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.step input:disabled:not(:checked) + .dot{border-style:dashed;opacity:.6}
+.lbl{font-size:.8rem;font-weight:700;margin-top:6px;line-height:1.2}
+.when{font-size:.76rem;color:var(--muted);min-height:1.2em;font-variant-numeric:tabular-nums}
+.status{grid-column:3;margin:4px 0 0;font-size:.86rem;color:var(--muted);text-align:center}
+.status.due{color:var(--ink);font-weight:700}
+.status.due::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warm);margin-right:7px;vertical-align:1px}
+
+.empty{padding:36px 20px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:14px}
+.empty button{margin-top:10px}
+
+/* Pie */
+footer{border-top:1px solid var(--line);padding:22px 0 48px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+footer p{margin:0;flex:1 1 320px;max-width:62ch}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:700;font-size:.9rem;color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:10px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.toast.on{opacity:1}
+
+@media (max-width:820px){
+  .tools{position:static}
+  .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px;scrollbar-width:none}
+  .chip{flex:none}
+  .row{grid-template-columns:minmax(0,1fr) auto;gap:10px 16px}
+  .rail{grid-column:1 / -1;margin-top:6px}
+  .status{grid-column:1 / -1}
+  .shown{margin-left:0;width:100%}
+}
+@media (max-width:480px){
+  .wrap{padding:0 14px}
+  .row{grid-template-columns:1fr;padding:14px 14px 14px 18px}
+  .reach{flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 14px}
+  .lbl{font-size:.74rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <h1>Firmas de abogados en Cartagena</h1>
+  <p class="sub">44 contactos de WhatsApp en Cartagena. Marca cada mensaje que envíes y hasta 3 seguimientos por contacto.</p>
+  <div class="meter" id="meter" aria-hidden="true"></div>
+  <ul class="legend" id="legend"></ul>
+</header>
+
+<div class="tools">
+  <div class="wrap">
+    <input class="search" id="q" type="search" placeholder="Buscar por nombre, número o dirección" aria-label="Buscar contacto">
+    <div class="chips" role="group" aria-label="Filtrar por estado">
+      <button class="chip" data-f="all" aria-pressed="true">Todos</button>
+      <button class="chip" data-f="new" aria-pressed="false">Sin enviar</button>
+      <button class="chip" data-f="due" aria-pressed="false">Toca seguimiento</button>
+      <button class="chip" data-f="open" aria-pressed="false">En seguimiento</button>
+      <button class="chip" data-f="done" aria-pressed="false">Terminados</button>
+    </div>
+    <select class="zone" id="zone" aria-label="Filtrar por zona"></select>
+    <span class="shown" id="shown" aria-live="polite"></span>
+  </div>
+</div>
+
+<main class="wrap" id="list"></main>
+
+<footer>
+  <div class="wrap">
+    <p>Tu avance se guarda solo en este navegador. Para seguir desde otro computador o celular, descarga una copia aquí y cárgala allá.</p>
+    <button class="btn" id="exp" type="button">Descargar copia</button>
+    <button class="btn" id="imp" type="button">Cargar copia</button>
+    <input type="file" id="file" accept="application/json,.json" hidden>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const CONTACTS = [{"id": "3507151204", "n": "Percy & Asociados Legal Group", "t": "Abogado penalista / abogados y contadores", "sub": "", "g": "Centro", "p": "350 715 1204", "a": "Centro Histórico, Cl. 32B #10B-25", "w": null}, {"id": "3013255363", "n": "Barone Lawyers", "t": "Visas, empresas, inmuebles, procesos ejecutivos", "sub": "", "g": "Centro", "p": "301 325 5363", "a": "Cra. 10A #35-53, Edificio Comodoro, Of. 306", "w": null}, {"id": "3128090872", "n": "Leticia Smykle Abogada", "t": "Derecho comercial", "sub": "Centro Histórico", "g": "Centro", "p": "312 809 0872", "a": "Edificio Salomón Gale, Consultorio 205", "w": null}, {"id": "3102758946", "n": "T•Defendemos", "t": "Bufete", "sub": "Centro Histórico", "g": "Centro", "p": "310 275 8946", "a": "Santo Domingo, Cra. 3 #33-81", "w": null}, {"id": "3005977720", "n": "Pérez & Marrugo Abogados Consultores", "t": "Abogados", "sub": "", "g": "Centro", "p": "300 597 7720", "a": "Ed. Concasa, Cl. 32 #8A-50, Of. 803", "w": null}, {"id": "3214886245", "n": "Abogados Cartagena", "t": "Servicios legales", "sub": "", "g": "Centro", "p": "321 488 6245", "a": "Edificio Lequerica", "w": null}, {"id": "3042487409", "n": "Subjudice Consultorías y Asesorías Jurídicas", "t": "Asesoría jurídica", "sub": "", "g": "Centro", "p": "304 248 7409", "a": "Edificio Comodoro, Cra. 10A #35-53, Of. 306", "w": null}, {"id": "3008760397", "n": "MC Abogados", "t": "Derecho de familia", "sub": "", "g": "Centro", "p": "300 876 0397", "a": "Plaza de la Aduana, Edificio Andian, Of. 301", "w": null}, {"id": "3024539175", "n": "Alarcón & Asesorías Empresariales e Integrales SAS", "t": "Abogado empresarial", "sub": "", "g": "Centro", "p": "302 453 9175", "a": "Edificio Comodoro, Cra. 10A #35-53, Of. 406", "w": null}, {"id": "3153183764", "n": "CORI S.A.S. Abogados", "t": "Bufete", "sub": "", "g": "Centro", "p": "315 318 3764", "a": "Edificio Banco Popular, Of. 1302", "w": null}, {"id": "3126114080", "n": "Baluarte Legal Group", "t": "Abogados", "sub": "Centro Histórico", "g": "Centro", "p": "312 611 4080", "a": "Edificio Banco Cafetero, Cl. 38, Of. 304B", "w": null}, {"id": "3022851712", "n": "Burgos & Castellanos Abogado Penalista", "t": "Derecho penal", "sub": "Centro Histórico", "g": "Centro", "p": "302 285 1712", "a": "Edificio Comodoro, Cra. 10A, Piso 2, Of. 205", "w": null}, {"id": "3243374743", "n": "Arrieta & Asociados Abogados", "t": "Abogados", "sub": "Centro Histórico", "g": "Centro", "p": "324 337 4743", "a": "Edificio Banco Cafetero, Of. 502A", "w": null}, {"id": "3134866065", "n": "Juan Carlos Díaz Abogado Penalista", "t": "Derecho penal", "sub": "", "g": "Centro", "p": "313 486 6065", "a": "Cra. 9 #34-30", "w": null}, {"id": "3006175811", "n": "José Pascuales Abogados SAS", "t": "Derecho penal", "sub": "", "g": "Centro", "p": "300 617 5811", "a": "Edificio Plaza, Cra. 10A #35-21, Of. 01 Mezzanine", "w": null}, {"id": "3135156597", "n": "Enrique del Río González", "t": "Servicios legales", "sub": "", "g": "Centro", "p": "313 515 6597", "a": "La Matuna, Cl. 32 #8A-50, Edificio Concasa, Of. 804", "w": null}, {"id": "3003088335", "n": "MH Legal", "t": "Penal e inmobiliario", "sub": "", "g": "Centro", "p": "300 308 8335", "a": "Cl. 32 #8-11", "w": null}, {"id": "3135835025", "n": "Grupo Jurídico e Inmobiliaria Sobre la Roca", "t": "Jurídico e inmobiliario", "sub": "", "g": "Centro", "p": "313 583 5025", "a": "Edificio Citibank, Of. 3D", "w": null}, {"id": "3173499350", "n": "EFV Abogados SAS", "t": "Propiedad inmobiliaria", "sub": "", "g": "Centro", "p": "317 349 9350", "a": "Cra. 10", "w": null}, {"id": "3008155891", "n": "Osorio Rico & Asociados Abogados", "t": "Servicios legales", "sub": "", "g": "Bocagrande", "p": "300 815 5891", "a": "Edificio Torre Grupo Área, Cra. 2, Of. 17-01", "w": null}, {"id": "3012450715", "n": "Eljach Vergara Betancour Abogados", "t": "Abogados", "sub": "", "g": "Bocagrande", "p": "301 245 0715", "a": "Cra. 2A #12-125, Piso 1, Of. 1A", "w": null}, {"id": "3212714434", "n": "PR Abogados Penalistas y Asistencia Legal", "t": "Penal y familia", "sub": "", "g": "Bocagrande", "p": "321 271 4434", "a": "Cra. 3 #9-254, Of. 105C", "w": null}, {"id": "3008085111", "n": "Buendía y Vergara Abogados", "t": "Abogado civil", "sub": "", "g": "Bocagrande", "p": "300 808 5111", "a": "Cra. 3 #9-2, Torre Empresarial Prodegi, Piso 18, Of. 18M2", "w": null}, {"id": "3016052892", "n": "Serjurídico", "t": "Derecho laboral, empresarial y digital", "sub": "", "g": "Bocagrande", "p": "301 605 2892", "a": "Cra. 4 #7-115", "w": null}, {"id": "3126600604", "n": "Raymundo Pereira L Abogados Asociados", "t": "Bufete", "sub": "", "g": "Bocagrande", "p": "312 660 0604", "a": "Edificio Murano Trade Center, Cra. 2 #11-81, Of. 1801", "w": null}, {"id": "3237661694", "n": "Lawbufete Firma Legal Cartagena", "t": "Servicios legales", "sub": "", "g": "Bocagrande", "p": "323 766 1694", "a": "Cl. 12 #1-60", "w": null}, {"id": "3205650363", "n": "De Zubiría Pacheco & Rey Abogados", "t": "Servicios legales", "sub": "", "g": "Bocagrande", "p": "320 565 0363", "a": "Cra. 3 #6-120", "w": null}, {"id": "3057075327", "n": "WL Global - Zabaleta Lawyers SAS", "t": "Servicios legales", "sub": "", "g": "Bocagrande", "p": "305 707 5327", "a": "Cl. 6A #3-32", "w": null}, {"id": "3008334402", "n": "Consulting & Legal Services", "t": "Abogados", "sub": "", "g": "Bocagrande", "p": "300 833 4402", "a": "Edificio Minarete, Cra. 2 #12-125, Of. 2B", "w": null}, {"id": "3152811522", "n": "Luz A. Guerrero Abogada", "t": "Abogada", "sub": "", "g": "Bocagrande", "p": "315 281 1522", "a": "Cra. 3 #6-120", "w": null}, {"id": "3157337849", "n": "Doriabogados", "t": "Servicios legales", "sub": "", "g": "Manga", "p": "315 733 7849", "a": "Av. Jiménez, Cl. 26 #17-111", "w": null}, {"id": "3172689360", "n": "DCR Abogados SAS", "t": "Propiedad inmobiliaria", "sub": "", "g": "Manga", "p": "317 268 9360", "a": "Av. 4 / Cl. 29 #23A-46", "w": null}, {"id": "3002853631", "n": "Jurídica Abogados y Consultores S.A.S.", "t": "Servicios legales", "sub": "", "g": "El Bosque", "p": "300 285 3631", "a": "Bosque Ejecutivo, Av. El Bosque Tv. 54 #21A-104, Of. 806", "w": null}, {"id": "3117709894", "n": "Cardona Jaller Bufete de Abogados", "t": "Abogado civil", "sub": "", "g": "El Bosque", "p": "311 770 9894", "a": "Tv. 53 #21B-31", "w": null}, {"id": "3242382277", "n": "Aboga - Asesorías Jurídicas S.A.S.", "t": "Asesoría jurídica", "sub": "", "g": "El Bosque", "p": "324 238 2277", "a": "Edificio Bosque Ejecutivo, Tv. 54 #21A-120", "w": null}, {"id": "3023485030", "n": "Legal Projects Asesores", "t": "Servicios legales", "sub": "", "g": "El Bosque", "p": "302 348 5030", "a": "Tv. 51 #21A-50, Piso 2", "w": null}, {"id": "3224533086", "n": "Luis Cabarcas Abogados", "t": "Abogados", "sub": "", "g": "Otros barrios", "p": "322 453 3086", "a": "Cl. 35 #34-200", "w": null}, {"id": "3011724357", "n": "Redex Lex - Firma de Abogados", "t": "Asesores jurídicos", "sub": "Los Ejecutivos", "g": "Otros barrios", "p": "301 172 4357", "a": "C.C. Los Ejecutivos, Oficina D12", "w": null}, {"id": "3007982097", "n": "Santodomingo y Castro Abogados", "t": "Abogado civil", "sub": "", "g": "Otros barrios", "p": "300 798 2097", "a": "Cra. 70B #31-30", "w": null}, {"id": "3218013879", "n": "Asertiva Asesoría Jurídica Integral", "t": "Derecho laboral", "sub": "", "g": "Otros barrios", "p": "321 801 3879", "a": "", "w": null}, {"id": "3017382394", "n": "Banquez Asociados", "t": "Abogado", "sub": "Ciudad Sevilla", "g": "Otros barrios", "p": "301 738 2394", "a": "Cl. 31A #75-22, Ciudad Sevilla, Mz D Lt 19, Piso 3", "w": null}, {"id": "3113156032", "n": "Meléndez Señas Abogados e Inmobiliarios", "t": "Abogados e inmobiliario", "sub": "", "g": "Otros barrios", "p": "311 315 6032", "a": "Dg. 31A #80B-34", "w": null}, {"id": "3005385678", "n": "Legal Solutions - A. Archibold", "t": "Derecho penal", "sub": "Anita", "g": "Otros barrios", "p": "300 538 5678", "a": "Urb. Anita, Tv. 54 #34-63", "w": null}, {"id": "3043750148", "n": "SOS Legal", "t": "Abogados", "sub": "Bella Loma", "g": "Otros barrios", "p": "304 375 0148", "a": "Sector Bella Loma, Mz B Lote 10, Of. 101", "w": null}];
+const STORE_KEY = "gotia-prospectos-abogados";
+const DUE_AFTER_DAYS = 2;
+const STEPS = [
+  {k:"sent", label:"Enviado"},
+  {k:"f1", label:"Seguimiento 1"},
+  {k:"f2", label:"Seguimiento 2"},
+  {k:"f3", label:"Seguimiento 3"}
+];
+const STAGE_NAMES = ["Sin enviar","Enviado","Seguimiento 1","Seguimiento 2","Seguimiento 3"];
+
+let state = {};
+try { state = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { state = {}; }
+function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { toast("No se pudo guardar en este navegador."); } }
+
+const fmtDate = new Intl.DateTimeFormat("es-CO", {day:"numeric", month:"short"});
+const ui = {filter:"all", q:"", zone:""};
+
+function rec(id){ return state[id] || {}; }
+function stage(id){ const r = rec(id); let s = 0; for (const st of STEPS){ if (r[st.k]) s++; else break; } return s; }
+function lastDate(id){ const r = rec(id); const s = stage(id); return s ? new Date(r[STEPS[s-1].k]) : null; }
+function daysSince(d){ const a = new Date(d); a.setHours(0,0,0,0); const b = new Date(); b.setHours(0,0,0,0); return Math.round((b - a) / 86400000); }
+function isDue(id){ const s = stage(id); return s >= 1 && s <= 3 && daysSince(lastDate(id)) >= DUE_AFTER_DAYS; }
+function norm(t){ return (t || "").toString().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+
+function statusText(id){
+  const s = stage(id);
+  if (s === 0) return {t:"Falta el primer mensaje", due:false};
+  if (s === 4) return {t:"Secuencia completa", due:false};
+  const d = daysSince(lastDate(id));
+  const when = d === 0 ? "hoy" : d === 1 ? "ayer" : "hace " + d + " días";
+  const nextName = "seguimiento " + s;
+  return {t: (isDue(id) ? "Toca " + nextName : "Siguiente: " + nextName) + " (último mensaje " + when + ")", due: isDue(id)};
+}
+
+function waIcon(){
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5Z"/></svg>';
+}
+
+function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function buildRow(c){
+  const li = el("li", "row");
+  li.dataset.id = c.id;
+  li.dataset.stage = stage(c.id);
+
+  const who = el("div", "who");
+  who.append(el("h3", "name", c.n));
+  who.append(el("p", "meta", [c.t, c.sub].filter(Boolean).join(", ")));
+  const addr = el("p", "addr", c.a || "");
+  if (c.w){
+    addr.append(document.createTextNode(c.a ? " " : ""));
+    const a = el("a", null, /instagram/i.test(c.w) ? "Instagram" : "Sitio web");
+    a.href = c.w; a.target = "_blank"; a.rel = "noopener";
+    addr.append(a);
+  }
+  who.append(addr);
+
+  const reach = el("div", "reach");
+  reach.append(el("span", "num", c.p));
+  const wa = el("a", "wa");
+  wa.href = "https://wa.me/57" + c.id; wa.target = "_blank"; wa.rel = "noopener";
+  wa.innerHTML = waIcon();
+  wa.append(document.createTextNode("Abrir WhatsApp"));
+  reach.append(wa);
+
+  const rail = el("fieldset", "rail");
+  rail.append(el("legend", null, "Mensajes a " + c.n));
+  const r = rec(c.id);
+  const s = stage(c.id);
+  STEPS.forEach((st, i) => {
+    const lab = el("label", "step");
+    const done = !!r[st.k];
+    if (done) lab.classList.add("done");
+    if (i === s) lab.classList.add("next");
+    const inp = el("input");
+    inp.type = "checkbox";
+    inp.checked = done;
+    inp.dataset.k = st.k;
+    inp.dataset.i = i;
+    // Solo se puede marcar el siguiente paso, y solo desmarcar el último marcado
+    inp.disabled = !(i === s || i === s - 1);
+    inp.setAttribute("aria-label", st.label + " a " + c.n);
+    lab.append(inp, el("span", "dot"), el("span", "lbl", st.label.replace("Seguimiento ", "Seg. ")), el("span", "when", done ? fmtDate.format(new Date(r[st.k])) : ""));
+    rail.append(lab);
+  });
+
+  const stx = statusText(c.id);
+  const status = el("p", "status" + (stx.due ? " due" : ""), stx.t);
+
+  li.append(who, reach, rail, status);
+  return li;
+}
+
+function matches(c){
+  const s = stage(c.id);
+  if (ui.filter === "new" && s !== 0) return false;
+  if (ui.filter === "open" && !(s >= 1 && s <= 3)) return false;
+  if (ui.filter === "due" && !isDue(c.id)) return false;
+  if (ui.filter === "done" && s !== 4) return false;
+  if (ui.zone && c.g !== ui.zone) return false;
+  if (ui.q){
+    const hay = norm([c.n, c.p, c.id, c.a, c.t, c.sub, c.g].join(" "));
+    if (!norm(ui.q).split(/\s+/).every(w => hay.includes(w))) return false;
+  }
+  return true;
+}
+
+const GROUPS = [...new Set(CONTACTS.map(c => c.g))];
+
+function renderList(){
+  const list = document.getElementById("list");
+  list.textContent = "";
+  let shown = 0;
+  GROUPS.forEach(g => {
+    const items = CONTACTS.filter(c => c.g === g && matches(c));
+    if (!items.length) return;
+    shown += items.length;
+    const sec = el("section", "group");
+    const h = el("h2", null, g);
+    h.append(el("small", null, items.length + (items.length === 1 ? " contacto" : " contactos")));
+    const ul = el("ul", "rows");
+    items.forEach(c => ul.append(buildRow(c)));
+    sec.append(h, ul);
+    list.append(sec);
+  });
+  if (!shown){
+    const e = el("div", "empty");
+    e.append(el("p", null, "Ningún contacto coincide con este filtro."));
+    const b = el("button", "btn", "Ver todos");
+    b.type = "button";
+    b.addEventListener("click", resetFilters);
+    e.append(b);
+    list.append(e);
+  }
+  document.getElementById("shown").textContent = "Mostrando " + shown + " de " + CONTACTS.length;
+}
+
+function renderStats(){
+  const counts = [0,0,0,0,0];
+  CONTACTS.forEach(c => counts[stage(c.id)]++);
+  const meter = document.getElementById("meter");
+  meter.textContent = "";
+  counts.forEach((n, i) => { if (!n) return; const sp = el("span", "s" + i); sp.style.flexGrow = n; meter.append(sp); });
+  const legend = document.getElementById("legend");
+  legend.textContent = "";
+  counts.forEach((n, i) => {
+    const li = el("li");
+    li.append(el("span", "sw s" + i), document.createTextNode(STAGE_NAMES[i] + " "), el("b", null, n));
+    legend.append(li);
+  });
+  const due = CONTACTS.filter(c => isDue(c.id)).length;
+  document.querySelector('[data-f="due"]').textContent = "Toca seguimiento" + (due ? " (" + due + ")" : "");
+}
+
+function resetFilters(){
+  ui.filter = "all"; ui.q = ""; ui.zone = "";
+  document.getElementById("q").value = "";
+  document.getElementById("zone").value = "";
+  document.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === "all"));
+  renderList();
+}
+
+document.getElementById("list").addEventListener("change", e => {
+  const inp = e.target;
+  if (!inp.matches('.step input')) return;
+  const li = inp.closest(".row");
+  const id = li.dataset.id;
+  const r = Object.assign({}, rec(id));
+  if (inp.checked) r[inp.dataset.k] = new Date().toISOString();
+  else delete r[inp.dataset.k];
+  if (Object.keys(r).length) state[id] = r; else delete state[id];
+  save();
+  // Se actualiza la fila en su lugar para no perder el foco ni moverla de la vista
+  const c = CONTACTS.find(x => x.id === id);
+  const fresh = buildRow(c);
+  li.replaceWith(fresh);
+  const i = Number(inp.dataset.i);
+  const target = fresh.querySelector('.step input[data-i="' + (inp.checked ? Math.min(i + 1, 3) : i) + '"]');
+  const focusTo = target && !target.disabled ? target : fresh.querySelector('.step input[data-i="' + i + '"]');
+  if (focusTo) focusTo.focus({preventScroll:true});
+  renderStats();
+  toast(inp.checked ? STEPS[i].label + " marcado para " + c.n : STEPS[i].label + " desmarcado para " + c.n);
+});
+
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+  ui.filter = b.dataset.f;
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderList();
+}));
+document.getElementById("q").addEventListener("input", e => { ui.q = e.target.value.trim(); renderList(); });
+
+const zoneSel = document.getElementById("zone");
+zoneSel.append(new Option("Todas las zonas", ""));
+GROUPS.forEach(g => zoneSel.append(new Option(g, g)));
+zoneSel.addEventListener("change", e => { ui.zone = e.target.value; renderList(); });
+
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 2200);
+}
+
+document.getElementById("exp").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({lista: STORE_KEY, guardado: new Date().toISOString(), avance: state}, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "avance-" + STORE_KEY + ".json";
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast("Copia descargada");
+});
+document.getElementById("imp").addEventListener("click", () => document.getElementById("file").click());
+document.getElementById("file").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    if (data.lista && data.lista !== STORE_KEY) { toast("Esa copia es de la otra lista. Cárgala en su propia página."); return; }
+    const incoming = data.avance || {};
+    const ids = new Set(CONTACTS.map(c => c.id));
+    let n = 0;
+    for (const [id, r] of Object.entries(incoming)) {
+      if (!ids.has(id) || typeof r !== "object") continue;
+      const clean = {};
+      STEPS.forEach(st => { if (r[st.k] && !isNaN(Date.parse(r[st.k]))) clean[st.k] = r[st.k]; });
+      if (Object.keys(clean).length) { state[id] = clean; n++; }
+    }
+    save(); renderStats(); renderList();
+    toast("Copia cargada: " + n + " contactos con avance");
+  } catch (err) { toast("No se pudo leer el archivo. Usa una copia descargada desde esta página."); }
+});
+
+renderStats();
+renderList();
+</script>
+</body>
+</html>
